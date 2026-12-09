@@ -1,0 +1,2964 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>التوقعات وأثرها على التوازن العام والسياسات الاقتصادية (AD–AS)</title>
+  <meta name="description" content="عرض تقديمي أكاديمي تفاعلي حول التوقعات وأثرها على التوازن العام والسياسات الاقتصادية في إطار نموذج الطلب الكلي والعرض الكلي (AD–AS)." />
+  <meta property="og:title" content="التوقعات وأثرها على التوازن العام والسياسات الاقتصادية (AD–AS)" />
+  <meta property="og:description" content="عرض تقديمي أكاديمي تفاعلي حول التوقعات وأثرها على التوازن العام والسياسات الاقتصادية في إطار نموذج الطلب الكلي والعرض الكلي (AD–AS)." />
+  <meta property="og:type" content="website" />
+  <style>
+    /* =========================================================
+       1. المتغيرات اللونية والهوية البصرية (CSS Variables)
+       ========================================================= */
+    :root {
+      --navy: #0f2744;
+      --navy-deep: #091a30;
+      --navy-soft: #1a3a63;
+      --turquoise: #0e8a8d;
+      --turquoise-bright: #14b8a6;
+      --turquoise-pale: #e6f6f6;
+      --orange: #e8631a;
+      --orange-pale: #fff3eb;
+      --white: #ffffff;
+      --canvas: #f2f5fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafd;
+      --ink: #102138;
+      --ink-secondary: #3e526b;
+      --muted: #647891;
+      --line: #dbe3ee;
+      --line-strong: #c3d0e0;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-slide: 560ms;
+      --dur-step: 460ms;
+
+      --font-sans: 'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-math: 'Cambria Math', 'STIX Two Math', 'Times New Roman', Georgia, serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      direction: rtl;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    /* =========================================================
+       2. الهيكل العام للتطبيق (App Shell)
+       ========================================================= */
+    .deck-shell {
+      display: grid;
+      grid-template-rows: 4px auto 1fr auto;
+      height: 100dvh;
+      width: 100%;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(14, 138, 141, 0.06), transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(232, 99, 26, 0.05), transparent 32%),
+        var(--canvas);
+      position: relative;
+    }
+
+    /* شريط التقدم العلوي */
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: var(--line);
+      position: relative;
+      z-index: 30;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 6.66%;
+      background: linear-gradient(90deg, var(--orange), var(--turquoise), var(--navy));
+      transition: width var(--dur-slide) var(--ease-out);
+      transform-origin: right center;
+    }
+
+    /* الشريط العلوي المختصر */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+      min-height: 52px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--navy);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 48%, rgba(20, 184, 166, 0.35) 100%);
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .slide-counter {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    .slide-counter span.muted {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 6px;
+    }
+
+    .step-dot {
+      width: 14px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--line-strong);
+      transition: background-color 220ms ease, width 220ms ease;
+    }
+
+    .step-dot.is-done {
+      background: var(--turquoise);
+    }
+
+    .step-dot.is-current {
+      background: var(--orange);
+      width: 22px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 6px 12px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--navy);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--turquoise);
+    }
+
+    .icon-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================
+       3. مسرح الشرائح (Slide Viewport & Transitions)
+       ========================================================= */
+    .stage-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px;
+      overflow: hidden;
+      min-height: 0;
+    }
+
+    .stage-frame {
+      position: relative;
+      width: min(1180px, 100%);
+      height: 100%;
+      max-height: 700px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 18px 46px -18px rgba(15, 39, 68, 0.14),
+        0 2px 10px -2px rgba(15, 39, 68, 0.06);
+      overflow: hidden;
+    }
+
+    /* أشكال هندسية وزخرفية خفيفة في خلفية الإطار */
+    .geo-corner-circle {
+      position: absolute;
+      top: -90px;
+      left: -90px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 1px solid rgba(14, 138, 141, 0.14);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform var(--dur-slide) var(--ease-out), opacity var(--dur-slide) ease;
+    }
+
+    .geo-corner-circle::after {
+      content: "";
+      position: absolute;
+      inset: 34px;
+      border-radius: 50%;
+      border: 1px dashed rgba(15, 39, 68, 0.10);
+    }
+
+    .geo-bottom-arc {
+      position: absolute;
+      bottom: -110px;
+      right: -80px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 99, 26, 0.05) 0%, transparent 70%);
+      border: 1px solid rgba(232, 99, 26, 0.10);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform var(--dur-slide) var(--ease-out);
+    }
+
+    /* الشريحة الفردية */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 28px 36px 26px;
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+      overflow-y: auto;
+      overflow-x: hidden;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      will-change: transform, opacity, clip-path;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      z-index: 4;
+    }
+
+    .slide.is-exiting {
+      visibility: visible;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* أنواع الانتقالات المتنوعة (450-750ms) */
+    .slide[data-transition="directional"] {
+      transition: transform 560ms var(--ease-out), opacity 480ms ease;
+    }
+    .slide[data-transition="directional"].enter-from-next { transform: translateX(-48px); opacity: 0; }
+    .slide[data-transition="directional"].enter-from-prev { transform: translateX(48px); opacity: 0; }
+    .slide[data-transition="directional"].exit-to-prev { transform: translateX(44px); opacity: 0; }
+    .slide[data-transition="directional"].exit-to-next { transform: translateX(-44px); opacity: 0; }
+
+    .slide[data-transition="mask-reveal"] {
+      transition: clip-path 620ms var(--ease-out), opacity 500ms ease, transform 620ms var(--ease-out);
+    }
+    .slide[data-transition="mask-reveal"].enter-from-next,
+    .slide[data-transition="mask-reveal"].enter-from-prev {
+      clip-path: inset(0 0 0 100%);
+      opacity: 0.35;
+      transform: scale(0.985);
+    }
+    .slide[data-transition="mask-reveal"].is-active {
+      clip-path: inset(0 0 0 0);
+    }
+    .slide[data-transition="mask-reveal"].exit-to-prev,
+    .slide[data-transition="mask-reveal"].exit-to-next {
+      clip-path: inset(0 100% 0 0);
+      opacity: 0;
+    }
+
+    .slide[data-transition="fade-scale"] {
+      transition: transform 540ms var(--ease-smooth), opacity 500ms ease;
+    }
+    .slide[data-transition="fade-scale"].enter-from-next { transform: scale(0.95); opacity: 0; }
+    .slide[data-transition="fade-scale"].enter-from-prev { transform: scale(1.04); opacity: 0; }
+    .slide[data-transition="fade-scale"].exit-to-prev { transform: scale(1.03); opacity: 0; }
+    .slide[data-transition="fade-scale"].exit-to-next { transform: scale(0.96); opacity: 0; }
+
+    .slide[data-transition="morph"] {
+      transition: transform 600ms var(--ease-out), opacity 520ms ease, filter 520ms ease;
+    }
+    .slide[data-transition="morph"].enter-from-next,
+    .slide[data-transition="morph"].enter-from-prev {
+      transform: translateY(20px) scale(0.97);
+      opacity: 0;
+      filter: blur(2px);
+    }
+    .slide[data-transition="morph"].is-active {
+      filter: blur(0);
+    }
+    .slide[data-transition="morph"].exit-to-prev,
+    .slide[data-transition="morph"].exit-to-next {
+      transform: translateY(-16px) scale(0.98);
+      opacity: 0;
+    }
+
+    .slide[data-transition="shape-continuity"] {
+      transition: transform 580ms var(--ease-out), opacity 500ms ease, clip-path 580ms var(--ease-out);
+    }
+    .slide[data-transition="shape-continuity"].enter-from-next,
+    .slide[data-transition="shape-continuity"].enter-from-prev {
+      clip-path: circle(12% at 90% 12%);
+      opacity: 0;
+    }
+    .slide[data-transition="shape-continuity"].is-active {
+      clip-path: circle(150% at 90% 12%);
+    }
+    .slide[data-transition="shape-continuity"].exit-to-prev,
+    .slide[data-transition="shape-continuity"].exit-to-next {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+
+    .slide[data-transition="shared-element"] {
+      transition: transform 560ms var(--ease-out), opacity 500ms ease;
+    }
+    .slide[data-transition="shared-element"].enter-from-next { transform: translateY(28px); opacity: 0; }
+    .slide[data-transition="shared-element"].enter-from-prev { transform: translateY(-28px); opacity: 0; }
+    .slide[data-transition="shared-element"].exit-to-prev { transform: translateY(-24px); opacity: 0; }
+    .slide[data-transition="shared-element"].exit-to-next { transform: translateY(24px); opacity: 0; }
+
+    /* =========================================================
+       4. ترويسة الشريحة (محاذاة يمين + خط أفقي أنيق)
+       ========================================================= */
+    .slide-header {
+      text-align: right;
+      margin-bottom: 18px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .slide-kicker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .slide-kicker {
+      color: var(--turquoise);
+      font-weight: 700;
+    }
+
+    .slide-source {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.35;
+      text-align: right;
+      text-wrap: balance;
+    }
+
+    .slide-subtitle {
+      margin: 4px 0 0;
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .title-rule {
+      margin-top: 10px;
+      height: 2px;
+      width: 100%;
+      background: linear-gradient(to left, var(--navy) 0%, var(--turquoise) 38%, var(--line) 100%);
+      position: relative;
+    }
+
+    .title-rule::before {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: -2px;
+      width: 44px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 3px;
+    }
+
+    /* =========================================================
+       5. نظام الظهور التدريجي اليدوي (Step Reveal System)
+       ========================================================= */
+    .step-item {
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition:
+        opacity var(--dur-step) var(--ease-out),
+        transform var(--dur-step) var(--ease-out);
+    }
+
+    .step-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .step-item[data-anim="slide-rtl"] {
+      transform: translateX(-20px);
+    }
+    .step-item[data-anim="slide-rtl"].is-visible {
+      transform: translateX(0);
+    }
+
+    .step-item[data-anim="scale"] {
+      transform: scale(0.95);
+    }
+    .step-item[data-anim="scale"].is-visible {
+      transform: scale(1);
+    }
+
+    /* =========================================================
+       6. شريحة الغلاف (Slide 1)
+       ========================================================= */
+    .slide-cover {
+      background:
+        linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 58%, #134a60 100%);
+      color: var(--white);
+      justify-content: space-between;
+      padding: 36px 42px;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 14px;
+      font-size: 0.9rem;
+      color: #b7e4e5;
+    }
+
+    .cover-hero {
+      max-width: 820px;
+      margin: auto 0;
+      padding: 18px 0;
+      text-align: right;
+    }
+
+    .cover-hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 3.4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--white);
+      text-wrap: balance;
+    }
+
+    .cover-rule {
+      width: 120px;
+      height: 4px;
+      background: linear-gradient(to left, var(--orange), var(--turquoise-bright));
+      border-radius: 2px;
+      margin: 14px 0 16px;
+    }
+
+    .cover-sub {
+      margin: 0 0 24px;
+      font-size: clamp(1rem, 1.5vw, 1.22rem);
+      color: #dcebf5;
+      font-weight: 500;
+    }
+
+    .cover-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-start {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--orange);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform 160ms ease, background-color 160ms ease;
+    }
+
+    .btn-start:hover {
+      background: #d4530f;
+      transform: translateY(-1px);
+    }
+
+    .cover-hint {
+      font-size: 0.86rem;
+      color: #b8d3e6;
+    }
+
+    .cover-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 16px;
+    }
+
+    .cover-meta-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: right;
+    }
+
+    .cover-meta-label {
+      display: block;
+      font-size: 0.76rem;
+      color: #8fd4d4;
+      margin-bottom: 2px;
+    }
+
+    .cover-meta-val {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--white);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =========================================================
+       7. الشبكات والبطاقات الأكاديمية (RTL Grids & Cards)
+       ========================================================= */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 20px;
+      align-items: start;
+      flex: 1;
+    }
+
+    .split-layout.wide-chart {
+      grid-template-columns: 0.92fr 1.15fr;
+    }
+
+    .card {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      text-align: right;
+    }
+
+    .card.white {
+      background: var(--white);
+    }
+
+    .card.navy-tint {
+      background: #eef3f9;
+      border-color: #cfdbe9;
+    }
+
+    .card.teal-tint {
+      background: var(--turquoise-pale);
+      border-color: #b7e3e3;
+    }
+
+    .card.orange-tint {
+      background: var(--orange-pale);
+      border-color: #f7ceb5;
+    }
+
+    .card-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+    }
+
+    .card-num.teal { background: var(--turquoise); }
+    .card-num.orange { background: var(--orange); }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    /* الصناديق الرياضية والمعادلات */
+    .eq-box {
+      direction: ltr;
+      text-align: center;
+      background: var(--navy-deep);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      font-family: var(--font-math);
+      font-size: clamp(1rem, 1.45vw, 1.25rem);
+      letter-spacing: 0.015em;
+      border: 1px solid var(--navy-soft);
+      overflow-x: auto;
+    }
+
+    .eq-box.light {
+      background: var(--surface-alt);
+      color: var(--navy);
+      border: 1px solid var(--line-strong);
+      font-weight: 700;
+    }
+
+    .eq-box .hl-orange { color: #ff9c66; font-weight: 700; }
+    .eq-box .hl-teal { color: #5eead4; font-weight: 700; }
+    .eq-box.light .hl-orange { color: var(--orange); }
+    .eq-box.light .hl-teal { color: var(--turquoise); }
+
+    .math-inline {
+      direction: ltr;
+      display: inline-block;
+      font-family: var(--font-math);
+      font-weight: 700;
+      color: var(--navy);
+      padding: 0 3px;
+    }
+
+    .callout-box {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .callout-box strong {
+      color: #6ee7df;
+      font-size: 0.95rem;
+    }
+
+    .callout-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #eef5fc;
+    }
+
+    .note-foot {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding-top: 6px;
+      border-top: 1px dashed var(--line);
+    }
+
+    /* الجداول الأكاديمية */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--white);
+    }
+
+    table.acad-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.89rem;
+    }
+
+    table.acad-table th {
+      background: var(--navy);
+      color: var(--white);
+      padding: 10px 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    table.acad-table td {
+      padding: 9px 14px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-secondary);
+      vertical-align: middle;
+    }
+
+    table.acad-table tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+
+    table.acad-table td:first-child {
+      font-weight: 700;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+
+    /* القوائم المرقمة RTL */
+    .rtl-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .rtl-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .rtl-list .idx {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--turquoise-pale);
+      color: var(--turquoise);
+      font-weight: 700;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* سلاسل السببية الأفقية RTL */
+    .chain-rtl {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .chain-step {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      position: relative;
+      text-align: right;
+    }
+
+    .chain-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .chain-step-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--turquoise);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chain-step h4 {
+      margin: 0 0 4px;
+      font-size: 0.94rem;
+      color: var(--navy);
+    }
+
+    .chain-step p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* =========================================================
+       8. الرسوم الاقتصادية التفاعلية (SVG Charts)
+       ========================================================= */
+    .chart-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chart-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-line {
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .econ-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      direction: ltr;
+      user-select: none;
+    }
+
+    .econ-svg text {
+      font-family: var(--font-sans);
+    }
+
+    .econ-svg .math-lbl {
+      font-family: var(--font-math);
+      font-weight: 700;
+    }
+
+    .draw-path {
+      stroke-dasharray: var(--len, 400);
+      stroke-dashoffset: var(--len, 400);
+      transition: stroke-dashoffset 600ms var(--ease-out);
+    }
+
+    .step-item.is-visible .draw-path,
+    .is-visible.draw-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* =========================================================
+       9. شريط التحكم السفلي والقوائم (Control Dock & Drawers)
+       ========================================================= */
+    .bottom-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 1px solid var(--line);
+      z-index: 20;
+      min-height: 58px;
+    }
+
+    .dock-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--white);
+      color: var(--navy);
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      border-color: var(--turquoise);
+      background: var(--turquoise-pale);
+    }
+
+    .ctrl-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .ctrl-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .ctrl-btn.primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white);
+    }
+
+    .ctrl-btn.primary:hover:not(:disabled) {
+      background: var(--turquoise);
+      border-color: var(--turquoise);
+    }
+
+    .ctrl-btn.accent {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .ctrl-btn.accent:hover:not(:disabled) {
+      background: #cf5311;
+      border-color: #cf5311;
+    }
+
+    .ctrl-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .dock-status {
+      font-size: 0.83rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* قائمة الشرائح الجانبية (Drawer) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 26, 48, 0.42);
+      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms ease;
+    }
+
+    .drawer-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(360px, 88vw);
+      background: var(--white);
+      z-index: 50;
+      border-left: 1px solid var(--line);
+      box-shadow: -12px 0 36px rgba(15, 39, 68, 0.16);
+      transform: translateX(100%);
+      transition: transform 300ms var(--ease-out);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-drawer.is-open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      text-align: right;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .drawer-item:hover {
+      background: var(--surface-alt);
+      border-color: var(--line);
+    }
+
+    .drawer-item.is-current {
+      background: var(--turquoise-pale);
+      border-color: var(--turquoise);
+      color: var(--navy);
+    }
+
+    .drawer-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .drawer-item.is-current .drawer-num {
+      background: var(--orange);
+    }
+
+    /* نافذة اختصارات لوحة المفاتيح */
+    .help-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: grid;
+      place-items: center;
+      background: rgba(9, 26, 48, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+      padding: 16px;
+    }
+
+    .help-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .help-card {
+      width: min(460px, 100%);
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      padding: 22px 24px;
+      box-shadow: 0 20px 50px rgba(9, 26, 48, 0.25);
+    }
+
+    .help-card h3 {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      color: var(--navy);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 0;
+      font-size: 0.88rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    .shortcut-row:last-of-type {
+      border-bottom: none;
+    }
+
+    kbd {
+      font-family: 'Consolas', monospace;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--line-strong);
+      border-radius: 5px;
+      padding: 2px 7px;
+      color: var(--navy);
+      direction: ltr;
+    }
+
+    /* =========================================================
+       10. التجاوب مع الهاتف والوضع الأفقي (Responsive & Landscape)
+       ========================================================= */
+    @media (max-width: 960px) {
+      .split-layout,
+      .split-layout.wide-chart,
+      .grid-4,
+      .chain-rtl {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-layout,
+      .split-layout.wide-chart {
+        grid-template-columns: 1fr;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .cover-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .top-bar {
+        padding: 8px 12px;
+      }
+      .brand-title {
+        display: none;
+      }
+      .stage-wrapper {
+        padding: 10px 10px;
+      }
+      .slide {
+        padding: 18px 16px 18px;
+      }
+      .slide-cover {
+        padding: 22px 18px;
+      }
+      .grid-2,
+      .grid-4,
+      .chain-rtl {
+        grid-template-columns: 1fr;
+      }
+      .bottom-dock {
+        padding: 8px 10px;
+        gap: 6px;
+      }
+      .ctrl-btn {
+        min-height: 44px;
+        padding: 8px 11px;
+        font-size: 0.82rem;
+      }
+      .ctrl-btn .btn-label-hide-sm {
+        display: none;
+      }
+      .dock-status {
+        display: none;
+      }
+    }
+
+    @media (max-height: 540px) {
+      .top-bar {
+        min-height: 40px;
+        padding: 4px 14px;
+      }
+      .bottom-dock {
+        min-height: 46px;
+        padding: 5px 14px;
+      }
+      .stage-wrapper {
+        padding: 6px 12px;
+      }
+      .slide {
+        padding: 14px 20px;
+      }
+      .slide-header {
+        margin-bottom: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      body, html { overflow: visible; height: auto; }
+      .deck-shell { display: block; height: auto; }
+      .progress-track, .top-bar, .bottom-dock, .slide-drawer, .drawer-backdrop, .help-modal { display: none !important; }
+      .stage-wrapper { display: block; padding: 0; overflow: visible; }
+      .stage-frame { height: auto; max-height: none; border: none; box-shadow: none; overflow: visible; }
+      .slide { position: static; opacity: 1 !important; visibility: visible !important; page-break-after: always; margin-bottom: 24px; border: 1px solid #ccc; }
+      .step-item { opacity: 1 !important; transform: none !important; }
+      .draw-path { stroke-dashoffset: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell" id="deckShell">
+    <!-- شريط التقدم العام -->
+    <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" id="progressBar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- الشريط العلوي -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M7 15l4-4 4 3 5-6" stroke="#14b8a6" />
+          </svg>
+        </div>
+        <span class="brand-title">التوقعات وأثرها على التوازن العام والسياسات الاقتصادية (AD–AS)</span>
+      </div>
+
+      <div class="top-meta">
+        <div class="step-indicator" id="stepIndicator" aria-label="خطوات الشريحة الحالية"></div>
+        <div class="slide-counter" id="slideCounter" aria-live="polite">
+          01 <span class="muted">/ 15</span>
+        </div>
+        <button type="button" class="icon-btn" id="btnToggleDrawer" aria-label="فهرس الشرائح" title="فهرس الشرائح">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
+          </svg>
+          <span class="btn-label-hide-sm">الشرائح</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnFullscreen" aria-label="ملء الشاشة" title="ملء الشاشة (F)">
+          <svg id="fsIconEnter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+          </svg>
+          <span class="btn-label-hide-sm" id="fsLabel">ملء الشاشة</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- مسرح العرض -->
+    <main class="stage-wrapper" id="stageWrapper">
+      <div class="stage-frame" id="stageFrame">
+        <div class="geo-corner-circle" aria-hidden="true"></div>
+        <div class="geo-bottom-arc" aria-hidden="true"></div>
+
+        <!-- =======================================================
+             الشريحة 1: الغلاف
+             ======================================================= -->
+        <section class="slide slide-cover is-active" data-slide="0" data-steps="0" data-transition="fade-scale" aria-label="الشريحة 1: الغلاف">
+          <div class="cover-top">
+            <span>عرض أكاديمي | الاقتصاد الكلي المتقدم</span>
+            <span>مبني حصرياً على الملف العلمي المرفق</span>
+          </div>
+
+          <div class="cover-hero">
+            <h1>التوقعات وأثرها على التوازن العام والسياسات الاقتصادية</h1>
+            <div class="cover-rule" aria-hidden="true"></div>
+            <p class="cover-sub">دراسة تحليلية في إطار نموذج الطلب الكلي والعرض الكلي (AD–AS)</p>
+            <div class="cover-cta-row">
+              <button type="button" class="btn-start" id="btnStartCover">
+                <span>ابدأ العرض التفاعلي</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6" />
+                </svg>
+              </button>
+              <span class="cover-hint">أو اضغط على مفتاح Space / السهم الأيمن للتحكم خطوة بخطوة</span>
+            </div>
+          </div>
+
+          <div class="cover-meta-grid">
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">الجامعة</span>
+              <span class="cover-meta-val">................................</span>
+            </div>
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">الكلية والتخصص</span>
+              <span class="cover-meta-val">................................</span>
+            </div>
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">الطلبة</span>
+              <span class="cover-meta-val">................................</span>
+            </div>
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">الأستاذ</span>
+              <span class="cover-meta-val">................................</span>
+            </div>
+            <div class="cover-meta-item">
+              <span class="cover-meta-label">السنة الجامعية</span>
+              <span class="cover-meta-val">2026 / 2027</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 2: المقدمة وأهمية الموضوع
+             ======================================================= -->
+        <section class="slide" data-slide="1" data-steps="4" data-transition="directional" aria-label="الشريحة 2: المقدمة وأهمية الموضوع">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">الاقتصاد الكلي المتقدم | التوقعات ونموذج AD–AS</span>
+              <span class="slide-source">استناداً إلى ص 1</span>
+            </div>
+            <h2 class="slide-title">المقدمة والإشكالية: كيف تدخل توقعات المستقبل في قرارات الحاضر؟</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="step-item" data-step="1">
+              <div class="grid-3">
+                <div class="card white">
+                  <span class="card-num">1</span>
+                  <h3>الأسر</h3>
+                  <p>الاستهلاك وطلب الأجور استناداً إلى تقديرات الأسعار والدخل.</p>
+                </div>
+                <div class="card white">
+                  <span class="card-num teal">2</span>
+                  <h3>المؤسسات</h3>
+                  <p>الاستثمار وتكاليف الإنتاج في ضوء التوقعات المستقبلية.</p>
+                </div>
+                <div class="card white">
+                  <span class="card-num orange">3</span>
+                  <h3>المستثمرون</h3>
+                  <p>قرارات الإنفاق والعائد المتوقع على المشروعات والأصول.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item" data-step="2" data-anim="slide-rtl">
+              <div class="card teal-tint">
+                <h3>قرارات الحاضر تُبنى على تقديرات المستقبل</h3>
+                <p>توقعات الأسعار والتضخم والدخل والأرباح تنعكس على الاستهلاك والاستثمار والأجور، ومن ثم على موضع التوازن وفاعلية السياسات.</p>
+              </div>
+            </div>
+
+            <div class="step-item" data-step="3" data-anim="scale">
+              <div class="card orange-tint">
+                <h3>الإشكالية المركزية</h3>
+                <p>كيف تؤثر توقعات المتعاملين بشأن الأسعار والتضخم المستقبلي في التوازن العام، وفي قدرة السياسة النقدية على تغيير الناتج الحقيقي؟</p>
+              </div>
+            </div>
+
+            <div class="step-item" data-step="4">
+              <div class="callout-box">
+                <div>
+                  <strong>الفكرة المحورية:</strong>
+                  <p>التوقعات ليست مجرد تنبؤات؛ بل تدخل في قرارات اليوم.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 3: أهداف الدرس والإطار العام
+             ======================================================= -->
+        <section class="slide" data-slide="2" data-steps="5" data-transition="mask-reveal" aria-label="الشريحة 3: أهداف الدرس والإطار العام">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">أهداف الدراسة والإطار العام</span>
+              <span class="slide-source">استناداً إلى ص 1–3</span>
+            </div>
+            <h2 class="slide-title">أهداف العرض المستخلصة من المحاور الأربعة في الملف</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2" style="flex:1; align-content:center;">
+              <div class="card white step-item" data-step="1">
+                <span class="card-num">01</span>
+                <h3>صياغة التوقعات</h3>
+                <p>فهم التوقعات التكيفية والعقلانية وصيغها الرياضية، والتمييز بينها وبين التوقعات الساكنة.</p>
+              </div>
+
+              <div class="card white step-item" data-step="2">
+                <span class="card-num teal">02</span>
+                <h3>دمجها في AD–AS</h3>
+                <p>تتبع حضور التوقعات في دوال الطلب الكلي والعرض الكلي وتحديد اتجاهات انتقال المنحنيات.</p>
+              </div>
+
+              <div class="card white step-item" data-step="3">
+                <span class="card-num orange">03</span>
+                <h3>تفسير التوازن</h3>
+                <p>تحليل الانتقال من التوازن القصير الأجل إلى التوازن الطويل الأجل وآلية التصحيح الذاتي.</p>
+              </div>
+
+              <div class="card white step-item" data-step="4">
+                <span class="card-num">04</span>
+                <h3>تقييم السياسات</h3>
+                <p>تمييز أثر السياسة المتوقعة عن الصدمة غير المتوقعة في السياستين النقدية والمالية.</p>
+              </div>
+            </div>
+
+            <div class="note-foot step-item" data-step="5">
+              ملاحظة: هذه الأهداف الأربعة تنظيمٌ لمضمون المحاور، وليست قائمة أهداف مرقّمة حرفياً في المصدر.
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 4: أساسيات نموذج الطلب الكلي AD
+             ======================================================= -->
+        <section class="slide" data-slide="3" data-steps="3" data-transition="shape-continuity" aria-label="الشريحة 4: أساسيات نموذج الطلب الكلي AD">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">أساسيات نموذج الطلب الكلي والعرض الكلي</span>
+              <span class="slide-source">استناداً إلى ص 2</span>
+            </div>
+            <h2 class="slide-title">أساسيات نموذج الطلب الكلي (AD) ومكوّناته</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="split-layout wide-chart">
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="step-item" data-step="1">
+                  <div class="eq-box" style="margin-bottom:10px;">
+                    Y = C + I + G + NX
+                  </div>
+                  <div class="grid-2" style="gap:10px;">
+                    <div class="card white" style="padding:10px 12px;">
+                      <h3><span class="math-inline">C</span> الاستهلاك</h3>
+                      <p>الدخل المتاح والدخل المستقبلي المتوقع.</p>
+                    </div>
+                    <div class="card white" style="padding:10px 12px;">
+                      <h3><span class="math-inline">I</span> الاستثمار</h3>
+                      <p>الفائدة الحقيقية المتوقعة والتضخم والأرباح المتوقعة.</p>
+                    </div>
+                    <div class="card white" style="padding:10px 12px;">
+                      <h3><span class="math-inline">G</span> الإنفاق الحكومي</h3>
+                      <p>الإنفاق الحكومي في الفترة <span class="math-inline">t</span>.</p>
+                    </div>
+                    <div class="card white" style="padding:10px 12px;">
+                      <h3><span class="math-inline">NX</span> صافي الصادرات</h3>
+                      <p>صافي الصادرات في الفترة <span class="math-inline">t</span>.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-item" data-step="2">
+                  <div class="card teal-tint">
+                    <h3>دالة الطلب الكلي مع التوقعات</h3>
+                    <div class="eq-box light" style="margin-top:8px; font-size:0.96rem; padding:10px;">
+                      Y<sup>d</sup><sub>t</sub> = C(Y<sub>t</sub> − T<sub>t</sub>, <span class="hl-teal">Y<sup>e</sup><sub>t+1</sub></span>) + I(<span class="hl-orange">r<sup>e</sup><sub>t</sub></span>, <span class="hl-orange">π<sup>e</sup><sub>t+1</sub></span>, <span class="hl-teal">Profits<sup>e</sup><sub>t</sub></span>) + G<sub>t</sub> + NX<sub>t</sub>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="chart-panel step-item" data-step="3">
+                <div class="chart-title">
+                  <span>منحنى الطلب الكلي (AD) وآثار الميل السالب</span>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-line" style="background:var(--navy)"></span>AD</span>
+                  </div>
+                </div>
+                <svg class="econ-svg" viewBox="0 0 420 265" role="img" aria-label="رسم بياني لمنحنى الطلب الكلي">
+                  <!-- شبكة خلفية خفيفة -->
+                  <g stroke="#e6edf5" stroke-width="1">
+                    <line x1="55" y1="60" x2="390" y2="60" />
+                    <line x1="55" y1="115" x2="390" y2="115" />
+                    <line x1="55" y1="170" x2="390" y2="170" />
+                    <line x1="130" y1="25" x2="130" y2="225" />
+                    <line x1="220" y1="25" x2="220" y2="225" />
+                    <line x1="310" y1="25" x2="310" y2="225" />
+                  </g>
+                  <!-- المحوران -->
+                  <line x1="55" y1="20" x2="55" y2="225" stroke="#0f2744" stroke-width="2.2" />
+                  <line x1="55" y1="225" x2="395" y2="225" stroke="#0f2744" stroke-width="2.2" />
+                  <text x="36" y="28" fill="#0f2744" font-size="15" class="math-lbl">P</text>
+                  <text x="385" y="246" fill="#0f2744" font-size="15" class="math-lbl">Y</text>
+
+                  <!-- منحنى AD -->
+                  <path d="M 95 45 Q 205 135 355 200" fill="none" stroke="#0f2744" stroke-width="3.2" stroke-linecap="round" class="draw-path" style="--len:340" />
+                  <text x="360" y="198" fill="#0f2744" font-size="14" class="math-lbl">AD</text>
+
+                  <!-- نقطتان للتوضيح -->
+                  <line x1="55" y1="76" x2="132" y2="76" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2" />
+                  <line x1="132" y1="76" x2="132" y2="225" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2" />
+                  <circle cx="132" cy="76" r="4.5" fill="#0e8a8d" />
+                  <text x="34" y="80" fill="#647891" font-size="11" class="math-lbl">P₁</text>
+                  <text x="125" y="242" fill="#647891" font-size="11" class="math-lbl">Y₁</text>
+
+                  <line x1="55" y1="162" x2="275" y2="162" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2" />
+                  <line x1="275" y1="162" x2="275" y2="225" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.2" />
+                  <circle cx="275" cy="162" r="4.5" fill="#e8631a" />
+                  <text x="34" y="166" fill="#647891" font-size="11" class="math-lbl">P₂</text>
+                  <text x="268" y="242" fill="#647891" font-size="11" class="math-lbl">Y₂</text>
+                </svg>
+                <div class="note-foot" style="text-align:right; color:var(--navy); font-weight:600;">
+                  آثار الميل السالب: الثروة (بيجو) • الفائدة (كينز) • التبادل الخارجي (مندل–فليمنغ)
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 5: العرض الكلي في الأجل القصير والطويل AS
+             ======================================================= -->
+        <section class="slide" data-slide="4" data-steps="3" data-transition="shared-element" aria-label="الشريحة 5: العرض الكلي في الأجل القصير والطويل AS">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">دوال العرض الكلي واستجابة الأسعار المتوقعة</span>
+              <span class="slide-source">استناداً إلى ص 2</span>
+            </div>
+            <h2 class="slide-title">العرض الكلي في الأجل القصير والطويل (AS)</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="split-layout wide-chart">
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="card white step-item" data-step="1">
+                  <span class="card-num">1</span>
+                  <h3>العرض الكلي طويل الأجل (<span class="math-inline">LRAS</span>)</h3>
+                  <p>منحنى عمودي عند مستوى الناتج الطبيعي <span class="math-inline">Yₙ</span> (عند التشغيل الكامل)، حيث تتطابق الأسعار الفعلية مع التوقعات السعرية في الأجل الطويل.</p>
+                </div>
+
+                <div class="card teal-tint step-item" data-step="2">
+                  <span class="card-num teal">2</span>
+                  <h3>العرض الكلي قصير الأجل (<span class="math-inline">SRAS₁</span>)</h3>
+                  <p>ذو ميل موجب يعكس استجابة الإنتاج لارتفاع مستوى الأسعار طالما بقيت التوقعات السعرية <span class="math-inline">Pᵉ</span> وعقود الأجور ثابتة نسبياً.</p>
+                </div>
+
+                <div class="card orange-tint step-item" data-step="3">
+                  <span class="card-num orange">3</span>
+                  <h3>أثر ارتفاع التوقعات السعرية</h3>
+                  <p>عندما ترتفع توقعات الأسعار (<span class="math-inline">↑ Pᵉ</span>) يطالب العمال بأجور أعلى وترتفع تكاليف الإنتاج؛ فينتقل <span class="math-inline">SRAS₁</span> إلى أعلى / اليسار نحو <span class="math-inline">SRAS₂</span>.</p>
+                </div>
+              </div>
+
+              <div class="chart-panel">
+                <div class="chart-title">
+                  <span>العرض القصير والطويل الأجل وانتقال SRAS</span>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-line" style="background:var(--navy)"></span>LRAS</span>
+                    <span class="legend-item"><span class="legend-line" style="background:var(--turquoise)"></span>SRAS₁</span>
+                    <span class="legend-item"><span class="legend-line" style="background:var(--orange)"></span>SRAS₂</span>
+                  </div>
+                </div>
+                <svg class="econ-svg" viewBox="0 0 420 275" role="img" aria-label="رسم بياني لمنحنيات العرض الكلي قصير وطويل الأجل">
+                  <g stroke="#e6edf5" stroke-width="1">
+                    <line x1="55" y1="65" x2="390" y2="65" />
+                    <line x1="55" y1="125" x2="390" y2="125" />
+                    <line x1="55" y1="185" x2="390" y2="185" />
+                  </g>
+                  <line x1="55" y1="20" x2="55" y2="235" stroke="#0f2744" stroke-width="2.2" />
+                  <line x1="55" y1="235" x2="395" y2="235" stroke="#0f2744" stroke-width="2.2" />
+                  <text x="35" y="28" fill="#0f2744" font-size="15" class="math-lbl">P</text>
+                  <text x="385" y="255" fill="#0f2744" font-size="15" class="math-lbl">Y</text>
+
+                  <!-- خطوة 1: LRAS -->
+                  <g class="step-item" data-step="1">
+                    <line x1="225" y1="30" x2="225" y2="235" stroke="#0f2744" stroke-width="3" class="draw-path" style="--len:210" />
+                    <text x="208" y="22" fill="#0f2744" font-size="13" class="math-lbl">LRAS</text>
+                    <text x="218" y="254" fill="#0f2744" font-size="14" class="math-lbl">Yₙ</text>
+                  </g>
+
+                  <!-- خطوة 2: SRAS1 -->
+                  <g class="step-item" data-step="2">
+                    <path d="M 105 215 Q 210 165 345 90" fill="none" stroke="#0e8a8d" stroke-width="3.2" stroke-linecap="round" class="draw-path" style="--len:280" />
+                    <text x="350" y="94" fill="#0e8a8d" font-size="13" class="math-lbl">SRAS₁</text>
+                  </g>
+
+                  <!-- خطوة 3: SRAS2 -->
+                  <g class="step-item" data-step="3">
+                    <path d="M 80 170 Q 185 120 315 45" fill="none" stroke="#e8631a" stroke-width="3.2" stroke-linecap="round" class="draw-path" style="--len:280" />
+                    <text x="320" y="48" fill="#e8631a" font-size="13" class="math-lbl">SRAS₂</text>
+                    <!-- سهم الانتقال -->
+                    <defs>
+                      <marker id="arrowOrange5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L7,3 z" fill="#e8631a" />
+                      </marker>
+                    </defs>
+                    <line x1="245" y1="142" x2="205" y2="108" stroke="#e8631a" stroke-width="2.2" marker-end="url(#arrowOrange5)" />
+                    <rect x="82" y="34" width="122" height="26" rx="6" fill="#fff3eb" stroke="#f7ceb5" />
+                    <text x="143" y="51" text-anchor="middle" fill="#e8631a" font-size="11.5" font-weight="700">↑ Pᵉ ← للأعلى / اليسار</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 6: أنواع التوقعات الاقتصادية
+             ======================================================= -->
+        <section class="slide" data-slide="5" data-steps="4" data-transition="morph" aria-label="الشريحة 6: أنواع التوقعات الاقتصادية">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">مفهوم التوقعات وأنواعها ومقارنتها</span>
+              <span class="slide-source">استناداً إلى ص 1 و 4</span>
+            </div>
+            <h2 class="slide-title">أنواع التوقعات الاقتصادية: الساكنة والتكيفية والعقلانية</h2>
+            <p class="slide-subtitle">يرمز <span class="math-inline">Pᵉ</span> إلى المستوى المتوقع للأسعار، و <span class="math-inline">πᵉ</span> إلى التضخم المتوقع.</p>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card white step-item" data-step="1">
+                <span class="card-num">1</span>
+                <h3>التوقعات الساكنة</h3>
+                <div class="eq-box light" style="margin:8px 0; font-size:0.95rem; padding:8px;">
+                  P<sup>e</sup>(t) = P(t − 1)
+                </div>
+                <p>يفترض الأعوان استمرار السعر الفعلي للفترة السابقة دون تعديل إضافي.</p>
+              </div>
+
+              <div class="card teal-tint step-item" data-step="2">
+                <span class="card-num teal">2</span>
+                <h3>التوقعات التكيفية (ينظر إلى الماضي)</h3>
+                <div class="eq-box light" style="margin:8px 0; font-size:0.88rem; padding:8px;">
+                  P<sup>e</sup>(t) = P<sup>e</sup>(t−1) + <span class="hl-teal">λ</span>[P(t−1) − P<sup>e</sup>(t−1)]
+                </div>
+                <p>تُعدّل التوقعات تدريجياً استناداً إلى خطأ التوقع السابق (<span class="math-inline">0 &lt; λ ≤ 1</span>؛ كلما ارتفعت <span class="math-inline">λ</span> تسارع التصحيح).</p>
+              </div>
+
+              <div class="card orange-tint step-item" data-step="3">
+                <span class="card-num orange">3</span>
+                <h3>التوقعات الرشيدة / العقلانية (يتطلع للأمام)</h3>
+                <div class="eq-box light" style="margin:8px 0; font-size:0.88rem; padding:8px;">
+                  P<sup>e</sup><sub>t</sub> = E(P<sub>t</sub> | Ω<sub>t−1</sub>) ⇒ P<sub>t</sub> = P<sup>e</sup><sub>t</sub> + ε<sub>t</sub>
+                </div>
+                <p>تستخدم المعلومات المتاحة بكفاءة (<span class="math-inline">E(εₜ | Ωₜ₋₁) = 0</span>)، والخطأ المتبقي عشوائي لا أخطاء منهجية متكررة.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap step-item" data-step="4">
+              <table class="acad-table">
+                <thead>
+                  <tr>
+                    <th>معيار المقارنة</th>
+                    <th>التوقعات الساكنة</th>
+                    <th>التوقعات التكيفية</th>
+                    <th>التوقعات العقلانية</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>صياغة التوقع</td>
+                    <td><span class="math-inline">Pᵉ(t) = P(t−1)</span></td>
+                    <td>تصحيح تدريجي لخطأ التوقع السابق</td>
+                    <td><span class="math-inline">Pᵉ = E(P | Ω)</span></td>
+                  </tr>
+                  <tr>
+                    <td>المعلومات المستخدمة</td>
+                    <td>السعر الفعلي السابق</td>
+                    <td>الأسعار الفعلية والمتوقعة سابقاً</td>
+                    <td>كل المعلومات المتاحة والسياسات المعلنة</td>
+                  </tr>
+                  <tr>
+                    <td>سرعة التكيف</td>
+                    <td>مرتبطة بتحديث الفترة السابقة</td>
+                    <td>تدريجية؛ تحددها <span class="math-inline">λ</span></td>
+                    <td>استيعاب المعلومات المتاحة بكفاءة</td>
+                  </tr>
+                  <tr>
+                    <td>طبيعة الأخطاء</td>
+                    <td>قد تتأخر عن تغير الاتجاه</td>
+                    <td>أخطاء منتظمة أثناء التحول</td>
+                    <td>عشوائية بمتوسط شرطي صفر</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 7: نموذج لوكاس ومنحنى فيليبس المعزز بالتوقعات
+             ======================================================= -->
+        <section class="slide" data-slide="6" data-steps="3" data-transition="directional" aria-label="الشريحة 7: نموذج لوكاس ومنحنى فيليبس المعزز بالتوقعات">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">مفاجأة الأسعار والعلاقة بين التضخم والبطالة</span>
+              <span class="slide-source">استناداً إلى ص 2–3</span>
+            </div>
+            <h2 class="slide-title">نموذج لوكاس ومنحنى فيليبس المعزز بالتوقعات</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="split-layout wide-chart">
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="card white step-item" data-step="1">
+                  <h3>معادلة لوكاس للعرض الكلي قصير الأجل</h3>
+                  <div class="eq-box" style="margin:10px 0;">
+                    Y<sup>s</sup><sub>t</sub> = Y<sub>n</sub> + <span class="hl-teal">α</span>(P<sub>t</sub> − <span class="hl-orange">P<sup>e</sup><sub>t</sub></span>), &nbsp; α &gt; 0
+                  </div>
+                  <ul class="rtl-list">
+                    <li><span class="idx">Yₙ</span><span>الناتج الطبيعي، عند التشغيل الكامل.</span></li>
+                    <li><span class="idx">α</span><span>حساسية الناتج لمفاجأة الأسعار.</span></li>
+                    <li><span class="idx">ΔP</span><span>الفرق <span class="math-inline">Pₜ − Pᵉₜ</span>: إذا كان <span class="math-inline">Pₜ &gt; Pᵉₜ</span> يرتفع الناتج فوق <span class="math-inline">Yₙ</span> مؤقتاً.</span></li>
+                  </ul>
+                </div>
+
+                <div class="card teal-tint step-item" data-step="3">
+                  <h3>دلالة منحنى فيليبس المعزز بالتوقعات</h3>
+                  <p>منحنى فيليبس قصير الأجل (<span class="math-inline">SRPC</span>) هابط وينتقل للأعلى مع ارتفاع التضخم المتوقع <span class="math-inline">πᵉ</span>؛ بينما المنحنى طويل الأجل (<span class="math-inline">LRPC</span>) عمودي عند البطالة الطبيعية <span class="math-inline">uₙ</span>.</p>
+                </div>
+              </div>
+
+              <div class="chart-panel">
+                <div class="chart-title">
+                  <span>منحنى فيليبس القصير والطويل الأجل</span>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-line" style="background:var(--navy)"></span>LRPC</span>
+                    <span class="legend-item"><span class="legend-line" style="background:var(--turquoise)"></span>SRPC₁</span>
+                    <span class="legend-item"><span class="legend-line" style="background:var(--orange)"></span>SRPC₂</span>
+                  </div>
+                </div>
+                <svg class="econ-svg" viewBox="0 0 420 275" role="img" aria-label="رسم بياني لمنحنى فيليبس قصير وطويل الأجل">
+                  <g stroke="#e6edf5" stroke-width="1">
+                    <line x1="55" y1="65" x2="390" y2="65" />
+                    <line x1="55" y1="125" x2="390" y2="125" />
+                    <line x1="55" y1="185" x2="390" y2="185" />
+                  </g>
+                  <line x1="55" y1="20" x2="55" y2="235" stroke="#0f2744" stroke-width="2.2" />
+                  <line x1="55" y1="235" x2="395" y2="235" stroke="#0f2744" stroke-width="2.2" />
+                  <text x="34" y="30" fill="#0f2744" font-size="16" class="math-lbl">π</text>
+                  <text x="385" y="255" fill="#0f2744" font-size="15" class="math-lbl">u</text>
+
+                  <!-- خطوة 2: LRPC و SRPC1 -->
+                  <g class="step-item" data-step="2">
+                    <line x1="215" y1="30" x2="215" y2="235" stroke="#0f2744" stroke-width="3" class="draw-path" style="--len:210" />
+                    <text x="197" y="22" fill="#0f2744" font-size="13" class="math-lbl">LRPC</text>
+                    <text x="208" y="254" fill="#0f2744" font-size="14" class="math-lbl">uₙ</text>
+
+                    <path d="M 105 90 Q 175 165 340 205" fill="none" stroke="#0e8a8d" stroke-width="3.2" stroke-linecap="round" class="draw-path" style="--len:280" />
+                    <text x="345" y="210" fill="#0e8a8d" font-size="13" class="math-lbl">SRPC₁</text>
+                    <circle cx="215" cy="166" r="4.5" fill="#0f2744" />
+                  </g>
+
+                  <!-- خطوة 3: SRPC2 -->
+                  <g class="step-item" data-step="3">
+                    <path d="M 105 42 Q 175 117 340 157" fill="none" stroke="#e8631a" stroke-width="3.2" stroke-linecap="round" class="draw-path" style="--len:280" />
+                    <text x="345" y="162" fill="#e8631a" font-size="13" class="math-lbl">SRPC₂</text>
+                    <circle cx="215" cy="118" r="4.5" fill="#e8631a" />
+                    <defs>
+                      <marker id="arrowOrange7" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L7,3 z" fill="#e8631a" />
+                      </marker>
+                    </defs>
+                    <line x1="270" y1="184" x2="270" y2="148" stroke="#e8631a" stroke-width="2.2" marker-end="url(#arrowOrange7)" />
+                    <text x="282" y="168" fill="#e8631a" font-size="11.5" font-weight="700">↑ πᵉ</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 8: تأثير التوقعات على الطلب الكلي
+             ======================================================= -->
+        <section class="slide" data-slide="7" data-steps="4" data-transition="mask-reveal" aria-label="الشريحة 8: تأثير التوقعات على الطلب الكلي">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">توقعات التضخم والدخل والأرباح في قرارات الإنفاق</span>
+              <span class="slide-source">استناداً إلى ص 2</span>
+            </div>
+            <h2 class="slide-title">تأثير التوقعات على الطلب الكلي (AD)</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="step-item" data-step="1">
+              <div class="grid-2" style="align-items:center;">
+                <div class="eq-box">
+                  r<sup>e</sup><sub>t</sub> = i<sub>t</sub> − <span class="hl-orange">π<sup>e</sup><sub>t+1</sub></span>
+                </div>
+                <div class="card navy-tint" style="padding:12px 16px;">
+                  <h3>معادلة فيشر وتوقعات الإنفاق</h3>
+                  <p>تحدد الفائدة الحقيقية المتوقعة <span class="math-inline">rᵉₜ</span> قرارات الاستثمار، كما يتضمن الطلب توقعات الدخل المستقبلي والأرباح المتوقعة.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="chain-rtl">
+              <div class="chain-step step-item" data-step="2">
+                <div class="chain-step-head">
+                  <span class="chain-step-badge">1</span>
+                </div>
+                <h4>ارتفاع التضخم المتوقع <span class="math-inline">πᵉ</span></h4>
+                <p>مع ثبات معدل الفائدة الاسمية <span class="math-inline">i</span> في الأجل القصير.</p>
+              </div>
+
+              <div class="chain-step step-item" data-step="2">
+                <div class="chain-step-head">
+                  <span class="chain-step-badge">2</span>
+                </div>
+                <h4>انخفاض الفائدة الحقيقية <span class="math-inline">rᵉ</span></h4>
+                <p>وفق معادلة فيشر <span class="math-inline">rᵉₜ = iₜ − πᵉₜ₊₁</span>.</p>
+              </div>
+
+              <div class="chain-step step-item" data-step="3">
+                <div class="chain-step-head">
+                  <span class="chain-step-badge" style="background:var(--orange)">3</span>
+                </div>
+                <h4>تحفيز الإنفاق الحالي</h4>
+                <p>زيادة الاستهلاك <span class="math-inline">C</span> والاستثمار <span class="math-inline">I</span> في الحاضر.</p>
+              </div>
+
+              <div class="chain-step step-item" data-step="3">
+                <div class="chain-step-head">
+                  <span class="chain-step-badge" style="background:var(--navy)">4</span>
+                </div>
+                <h4>انتقال <span class="math-inline">AD</span> إلى اليمين</h4>
+                <p>ارتفاع الطلب الكلي عند كل مستوى من مستويات الأسعار.</p>
+              </div>
+            </div>
+
+            <div class="chart-panel step-item" data-step="4" style="flex:1;">
+              <div class="chart-title">
+                <span>انتقال منحنى الطلب الكلي (AD₁ → AD₂ يميناً)</span>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-line" style="background:var(--navy)"></span>AD₁</span>
+                  <span class="legend-item"><span class="legend-line" style="background:var(--turquoise)"></span>AD₂</span>
+                </div>
+              </div>
+              <svg class="econ-svg" viewBox="0 0 640 165" role="img" aria-label="انتقال منحنى الطلب الكلي إلى اليمين">
+                <line x1="65" y1="15" x2="65" y2="140" stroke="#0f2744" stroke-width="2" />
+                <line x1="65" y1="140" x2="590" y2="140" stroke="#0f2744" stroke-width="2" />
+                <text x="45" y="24" fill="#0f2744" font-size="14" class="math-lbl">P</text>
+                <text x="580" y="158" fill="#0f2744" font-size="14" class="math-lbl">Y</text>
+
+                <path d="M 140 25 Q 230 85 330 125" fill="none" stroke="#0f2744" stroke-width="3" class="draw-path" style="--len:240" />
+                <text x="335" y="130" fill="#0f2744" font-size="13" class="math-lbl">AD₁</text>
+
+                <path d="M 270 25 Q 360 85 460 125" fill="none" stroke="#0e8a8d" stroke-width="3.2" class="draw-path" style="--len:240" />
+                <text x="466" y="130" fill="#0e8a8d" font-size="13" class="math-lbl">AD₂</text>
+
+                <defs>
+                  <marker id="arrowTeal8" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#e8631a" />
+                  </marker>
+                </defs>
+                <line x1="230" y1="75" x2="340" y2="75" stroke="#e8631a" stroke-width="2.4" marker-end="url(#arrowTeal8)" />
+                <text x="285" y="65" text-anchor="middle" fill="#e8631a" font-size="12" font-weight="700">يميناً</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 9: التوازن العام في نموذج AD–AS
+             ======================================================= -->
+        <section class="slide" data-slide="8" data-steps="4" data-transition="shared-element" aria-label="الشريحة 9: التوازن العام في نموذج AD–AS">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">آلية التصحيح الذاتي في نموذج AD–AS</span>
+              <span class="slide-source">استناداً إلى ص 2–3</span>
+            </div>
+            <h2 class="slide-title">التوازن العام: من الفجوة التضخمية إلى العودة إلى الناتج الطبيعي</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="split-layout wide-chart">
+              <div style="display:flex; flex-direction:column; gap:11px;">
+                <div class="card white step-item" data-step="1">
+                  <span class="card-num">E₁</span>
+                  <h3>التوازن الأولي (<span class="math-inline">E₁</span>)</h3>
+                  <p>يتقاطع <span class="math-inline">AD₁</span> و <span class="math-inline">SRAS₁</span> على خط <span class="math-inline">LRAS</span> عند مستوى الناتج الطبيعي <span class="math-inline">Yₙ</span> ومستوى السعر <span class="math-inline">P₁</span>.</p>
+                </div>
+
+                <div class="card orange-tint step-item" data-step="2">
+                  <span class="card-num orange">1</span>
+                  <h3>الخطوة 1: انتقال الطلب (<span class="math-inline">E₁ → E₂</span>)</h3>
+                  <p><span class="math-inline">AD₁ → AD₂</span>: يرتفع السعر إلى <span class="math-inline">P₂</span> ويرتفع الناتج إلى <span class="math-inline">Y₂ &gt; Yₙ</span> (فجوة تضخمية مؤقتة).</p>
+                </div>
+
+                <div class="card teal-tint step-item" data-step="3">
+                  <span class="card-num teal">2</span>
+                  <h3>الخطوة 2: تعديل التوقعات (<span class="math-inline">SRAS₁ → SRAS₂</span>)</h3>
+                  <p>ترتفع توقعات الأسعار <span class="math-inline">Pᵉ</span>، فتُراجع الأجور والتكاليف، ويتحرك <span class="math-inline">SRAS₁</span> إلى أعلى/اليسار نحو <span class="math-inline">SRAS₂</span>.</p>
+                </div>
+
+                <div class="card navy-tint step-item" data-step="4">
+                  <span class="card-num">E₃</span>
+                  <h3>النتيجة (<span class="math-inline">E₃</span>)</h3>
+                  <p>يعود الناتج إلى <span class="math-inline">Yₙ</span> ويستقر السعر عند المستوى الأعلى <span class="math-inline">P₃</span>.</p>
+                </div>
+              </div>
+
+              <div class="chart-panel">
+                <div class="chart-title">
+                  <span>مسار التصحيح الذاتي <span class="math-inline">E₁ → E₂ → E₃</span></span>
+                  <div class="chart-legend">
+                    <span class="legend-item"><span class="legend-line" style="background:var(--navy)"></span>AD₁ / LRAS</span>
+                    <span class="legend-item"><span class="legend-line" style="background:var(--turquoise)"></span>AD₂ / SRAS₁</span>
+                    <span class="legend-item"><span class="legend-line" style="background:var(--orange)"></span>SRAS₂</span>
+                  </div>
+                </div>
+                <svg class="econ-svg" viewBox="0 0 430 300" role="img" aria-label="رسم التوازن العام E1 و E2 و E3">
+                  <defs>
+                    <marker id="arrowNavy9" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto">
+                      <path d="M0,0 L0,6 L6,3 z" fill="#0f2744" />
+                    </marker>
+                  </defs>
+                  <g stroke="#e6edf5" stroke-width="1">
+                    <line x1="55" y1="65" x2="400" y2="65" />
+                    <line x1="55" y1="125" x2="400" y2="125" />
+                    <line x1="55" y1="185" x2="400" y2="185" />
+                  </g>
+                  <line x1="55" y1="20" x2="55" y2="255" stroke="#0f2744" stroke-width="2.2" />
+                  <line x1="55" y1="255" x2="405" y2="255" stroke="#0f2744" stroke-width="2.2" />
+                  <text x="35" y="28" fill="#0f2744" font-size="15" class="math-lbl">P</text>
+                  <text x="394" y="274" fill="#0f2744" font-size="15" class="math-lbl">Y</text>
+
+                  <!-- خطوة 1: LRAS, AD1, SRAS1, E1 -->
+                  <g class="step-item" data-step="1">
+                    <line x1="205" y1="28" x2="205" y2="255" stroke="#0f2744" stroke-width="2.6" stroke-dasharray="6 3" />
+                    <text x="188" y="22" fill="#0f2744" font-size="12.5" class="math-lbl">LRAS</text>
+                    <text x="198" y="273" fill="#0f2744" font-size="13.5" class="math-lbl">Yₙ</text>
+
+                    <line x1="95" y1="75" x2="310" y2="245" stroke="#0f2744" stroke-width="2.8" class="draw-path" style="--len:280" />
+                    <text x="314" y="246" fill="#0f2744" font-size="12.5" class="math-lbl">AD₁</text>
+
+                    <line x1="95" y1="230" x2="340" y2="105" stroke="#0e8a8d" stroke-width="2.8" class="draw-path" style="--len:280" />
+                    <text x="344" y="108" fill="#0e8a8d" font-size="12.5" class="math-lbl">SRAS₁</text>
+
+                    <!-- E1 = تقاطع عند (205, 169) -->
+                    <line x1="55" y1="169" x2="205" y2="169" stroke="#94a3b8" stroke-dasharray="3 3" />
+                    <text x="34" y="173" fill="#647891" font-size="12" class="math-lbl">P₁</text>
+                    <circle cx="205" cy="169" r="5.5" fill="#0f2744" stroke="#ffffff" stroke-width="1.5" />
+                    <text x="180" y="162" fill="#0f2744" font-size="13" class="math-lbl">E₁</text>
+                  </g>
+
+                  <!-- خطوة 2: AD2, E2 -->
+                  <g class="step-item" data-step="2">
+                    <line x1="160" y1="45" x2="375" y2="215" stroke="#0e8a8d" stroke-width="3" class="draw-path" style="--len:280" />
+                    <text x="378" y="220" fill="#0e8a8d" font-size="12.5" class="math-lbl">AD₂</text>
+                    <!-- E2 = تقاطع AD2 و SRAS1 عند (264, 134) -->
+                    <line x1="55" y1="134" x2="264" y2="134" stroke="#e8631a" stroke-dasharray="3 3" />
+                    <line x1="264" y1="134" x2="264" y2="255" stroke="#e8631a" stroke-dasharray="3 3" />
+                    <text x="34" y="138" fill="#e8631a" font-size="12" class="math-lbl">P₂</text>
+                    <text x="257" y="273" fill="#e8631a" font-size="13" class="math-lbl">Y₂</text>
+                    <circle cx="264" cy="134" r="5.5" fill="#e8631a" stroke="#ffffff" stroke-width="1.5" />
+                    <text x="272" y="130" fill="#e8631a" font-size="13" class="math-lbl">E₂</text>
+                  </g>
+
+                  <!-- خطوة 3: SRAS2 -->
+                  <g class="step-item" data-step="3">
+                    <line x1="95" y1="145" x2="340" y2="25" stroke="#e8631a" stroke-width="3" class="draw-path" style="--len:280" />
+                    <text x="344" y="30" fill="#e8631a" font-size="12.5" class="math-lbl">SRAS₂</text>
+                  </g>
+
+                  <!-- خطوة 4: E3 عند (205, 84) -->
+                  <g class="step-item" data-step="4">
+                    <line x1="55" y1="84" x2="205" y2="84" stroke="#0f2744" stroke-dasharray="3 3" />
+                    <text x="34" y="88" fill="#0f2744" font-size="12" class="math-lbl">P₃</text>
+                    <path d="M 260 128 L 213 91" fill="none" stroke="#0f2744" stroke-width="1.8" marker-end="url(#arrowNavy9)" />
+                    <circle cx="205" cy="84" r="6" fill="#0e8a8d" stroke="#ffffff" stroke-width="1.5" />
+                    <text x="180" y="79" fill="#0f2744" font-size="13" class="math-lbl">E₃</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 10: المثال العددي وتفسير نتائجه
+             ======================================================= -->
+        <section class="slide" data-slide="9" data-steps="4" data-transition="fade-scale" aria-label="الشريحة 10: المثال العددي وتفسير نتائجه">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">التوسع النقدي: الحالات التحليلية الثلاث</span>
+              <span class="slide-source">استناداً إلى ص 3–4</span>
+            </div>
+            <h2 class="slide-title">المثال العددي: <span class="math-inline">Y* = 1000</span> وانتقال AD بعد التوسع النقدي</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="step-item" data-step="1">
+              <div class="eq-box" style="font-size:0.96rem; padding:10px 14px;">
+                AD₁: Y = 1200 − 2P &nbsp;|&nbsp; <span class="hl-teal">AD₂: Y = 1300 − 2P</span> &nbsp;|&nbsp; <span class="hl-orange">AS: Y = 1000 + 5(P − P<sup>e</sup>)</span>
+              </div>
+            </div>
+
+            <div class="split-layout wide-chart">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="card orange-tint step-item" data-step="2" style="padding:11px 14px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>01. توسع غير متوقع (صدمة مفاجئة)</h3>
+                    <span class="math-inline" style="color:var(--orange);">Pᵉ = 100</span>
+                  </div>
+                  <p>يرتفع الناتج مؤقتاً فوق المستوى الطبيعي: <span class="math-inline">P ≈ 114.3 &nbsp;|&nbsp; Y ≈ 1071.4</span></p>
+                </div>
+
+                <div class="card teal-tint step-item" data-step="3" style="padding:11px 14px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>02. توسع متوقع بالكامل (السياسة معلنة)</h3>
+                    <span class="math-inline" style="color:var(--turquoise);">Pᵉ = P</span>
+                  </div>
+                  <p>ارتفاع الأسعار فقط دون زيادة في الناتج: <span class="math-inline">P = 150 &nbsp;|&nbsp; Y = 1000</span></p>
+                </div>
+
+                <div class="card navy-tint step-item" data-step="4" style="padding:11px 14px;">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>03. توقعات تكيفية (تعديل تدريجي)</h3>
+                    <span class="math-inline">Pᵉ = 114.3</span>
+                  </div>
+                  <p>في الفترة التالية: <span class="math-inline">P ≈ 124.5 &nbsp;|&nbsp; Y ≈ 1051</span> ثم يتراجع الناتج تدريجياً نحو <span class="math-inline">1000</span>، والسعر نحو <span class="math-inline">150</span>.</p>
+                </div>
+              </div>
+
+              <!-- رسم بياني SVG بإحداثيات المثال العددي الدقيقة: Y من 940 إلى 1120، P من 80 إلى 170 -->
+              <div class="chart-panel">
+                <div class="chart-title">
+                  <span>التمثيل البياني للمثال العددي</span>
+                  <span style="font-size:0.75rem; color:var(--muted);">إحداثيات (Y, P) الدقيقة</span>
+                </div>
+                <svg class="econ-svg" viewBox="0 0 430 250" role="img" aria-label="التمثيل البياني للمثال العددي">
+                  <!-- شبكة ومحاور: Y: 940->60, 1000->170, 1051->263.5, 1071.4->300.9, 1120->390 -->
+                  <!-- P: 170->20, 150->62.2, 124.5->116.1, 114.3->137.6, 100->167.8, 80->210 -->
+                  <g stroke="#e6edf5" stroke-width="1">
+                    <line x1="60" y1="62.2" x2="395" y2="62.2" />
+                    <line x1="60" y1="116.1" x2="395" y2="116.1" />
+                    <line x1="60" y1="137.6" x2="395" y2="137.6" />
+                    <line x1="60" y1="167.8" x2="395" y2="167.8" />
+                  </g>
+                  <line x1="60" y1="18" x2="60" y2="215" stroke="#0f2744" stroke-width="2.2" />
+                  <line x1="60" y1="215" x2="400" y2="215" stroke="#0f2744" stroke-width="2.2" />
+                  <text x="38" y="25" fill="#0f2744" font-size="14" class="math-lbl">P</text>
+                  <text x="392" y="233" fill="#0f2744" font-size="14" class="math-lbl">Y</text>
+
+                  <!-- قيم المحاور الأساسية -->
+                  <text x="54" y="171" text-anchor="end" fill="#647891" font-size="10.5" class="math-lbl">100</text>
+                  <text x="170" y="232" text-anchor="middle" fill="#0f2744" font-size="11" class="math-lbl">1000</text>
+
+                  <!-- خطوة 1: التوازن الأولي (1000, 100) + AD1 + LRAS + AS(Pe=100) -->
+                  <g class="step-item" data-step="1">
+                    <line x1="170" y1="22" x2="170" y2="215" stroke="#0f2744" stroke-width="2.2" stroke-dasharray="5 3" />
+                    <text x="150" y="16" fill="#0f2744" font-size="11" class="math-lbl">Y*=1000</text>
+                    <!-- AD1: P=120(Y=960 -> x=96.7, y=125.6) to P=80(Y=1040 -> x=243.3, y=210) -->
+                    <line x1="80" y1="108" x2="243" y2="210" stroke="#647891" stroke-width="2.2" />
+                    <text x="246" y="207" fill="#647891" font-size="11" class="math-lbl">AD₁</text>
+                    <!-- AS(Pe=100): Y=950->P=90 (x=78, y=189) to Y=1100->P=120 (x=353, y=125.6) -->
+                    <line x1="78" y1="189" x2="353" y2="125.6" stroke="#0e8a8d" stroke-width="2.4" />
+                    <circle cx="170" cy="167.8" r="5" fill="#0f2744" />
+                  </g>
+
+                  <!-- خطوة 2: الحالة 01 غير متوقع (1071.4, 114.3) -->
+                  <g class="step-item" data-step="2">
+                    <!-- AD2: P=165(Y=970 -> x=115, y=30.6) to P=85(Y=1130 -> x=408, y=199.4) -->
+                    <line x1="115" y1="30.6" x2="390" y2="191" stroke="#0e8a8d" stroke-width="2.8" class="draw-path" style="--len:340" />
+                    <text x="382" y="182" fill="#0e8a8d" font-size="11.5" class="math-lbl">AD₂</text>
+                    <text x="54" y="141" text-anchor="end" fill="#e8631a" font-size="10.5" class="math-lbl">114.3</text>
+                    <text x="301" y="232" text-anchor="middle" fill="#e8631a" font-size="10.5" class="math-lbl">1071.4</text>
+                    <line x1="300.9" y1="137.6" x2="300.9" y2="215" stroke="#e8631a" stroke-dasharray="3 3" />
+                    <circle cx="300.9" cy="137.6" r="5.5" fill="#e8631a" stroke="#fff" stroke-width="1.5" />
+                    <text x="308" y="131" fill="#e8631a" font-size="11" font-weight="700">حالة 01</text>
+                  </g>
+
+                  <!-- خطوة 3: الحالة 02 متوقع بالكامل (1000, 150) -->
+                  <g class="step-item" data-step="3">
+                    <text x="54" y="66" text-anchor="end" fill="#0e8a8d" font-size="10.5" class="math-lbl">150</text>
+                    <circle cx="170" cy="62.2" r="5.8" fill="#0e8a8d" stroke="#fff" stroke-width="1.5" />
+                    <text x="179" y="57" fill="#0e8a8d" font-size="11" font-weight="700">حالة 02 (1000, 150)</text>
+                  </g>
+
+                  <!-- خطوة 4: الحالة 03 تكيفية (1051, 124.5) -->
+                  <g class="step-item" data-step="4">
+                    <!-- AS(Pe=114.3): Y=950->P=104.3 (x=78, y=158.7) to Y=1100->P=134.3 (x=353, y=95.4) -->
+                    <line x1="78" y1="158.7" x2="353" y2="95.4" stroke="#e8631a" stroke-width="2.2" stroke-dasharray="5 3" />
+                    <text x="54" y="120" text-anchor="end" fill="#0f2744" font-size="10.5" class="math-lbl">124.5</text>
+                    <text x="263.5" y="232" text-anchor="middle" fill="#0f2744" font-size="10.5" class="math-lbl">1051</text>
+                    <line x1="263.5" y1="116.1" x2="263.5" y2="215" stroke="#0f2744" stroke-dasharray="3 3" />
+                    <circle cx="263.5" cy="116.1" r="5.5" fill="#0f2744" stroke="#fff" stroke-width="1.5" />
+                    <text x="272" y="108" fill="#0f2744" font-size="11" font-weight="700">حالة 03</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="note-foot">
+              النتائج محسوبة من معادلات المثال: <span class="math-inline">AD₂ = 1300 − 2P</span>؛ ثم تُقارن كل حالة مع <span class="math-inline">AS = 1000 + 5(P − Pᵉ)</span>.
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 11: أثر السياسة النقدية في ظل التوقعات
+             ======================================================= -->
+        <section class="slide" data-slide="10" data-steps="3" data-transition="morph" aria-label="الشريحة 11: أثر السياسة النقدية في ظل التوقعات">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">السياسة النقدية والتوقعات</span>
+              <span class="slide-source">استناداً إلى ص 3–4</span>
+            </div>
+            <h2 class="slide-title">أثر السياسة النقدية في ظل التوقعات التكيفية والرشيدة</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2" style="flex:1; align-items:stretch;">
+              <div class="card white step-item" data-step="1" style="display:flex; flex-direction:column; gap:12px;">
+                <div>
+                  <span class="card-num teal">أولاً</span>
+                  <h3>في ظل التوقعات التكيفية: أثر مؤقت على الناتج</h3>
+                </div>
+                <p>تتحرك <span class="math-inline">AD</span> أولاً بينما تبقى <span class="math-inline">SRAS</span> ثابتة مؤقتاً؛ لذلك يرتفع الناتج فوق المستوى الطبيعي (<span class="math-inline">Y &gt; Yₙ</span>).</p>
+                <div class="card teal-tint step-item" data-step="2">
+                  <h3>التصحيح التدريجي</h3>
+                  <p>ثم تتكيف التوقعات والأسعار والأجور تدريجياً مع توالي الفترات:</p>
+                  <div class="eq-box light" style="margin-top:8px;">
+                    Y &gt; Y<sub>n</sub> &nbsp; ⟶ &nbsp; Y = Y<sub>n</sub>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card white step-item" data-step="3" style="display:flex; flex-direction:column; gap:12px;">
+                <div>
+                  <span class="card-num orange">ثانياً</span>
+                  <h3>في ظل التوقعات الرشيدة: التمييز بين المتوقع والمفاجئ</h3>
+                </div>
+                <p>السياسة المنتظمة المتوقعة تُدمج فوراً في الأجور والأسعار، فلا ترفع الناتج الحقيقي حتى في الأجل القصير.</p>
+                <div class="card orange-tint">
+                  <h3>دور الصدمة المفاجئة</h3>
+                  <p>أما المفاجأة النقدية غير المتوقعة فقد ترفع الناتج مؤقتاً إلى أن تُستوعب المعلومات الجديدة، ثم يعود الاقتصاد إلى <span class="math-inline">Y = Yₙ</span>.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 12: حياد النقود، عدم فعالية السياسة، والتكافؤ الريكاردي
+             ======================================================= -->
+        <section class="slide" data-slide="11" data-steps="3" data-transition="directional" aria-label="الشريحة 12: حياد النقود وعدم فعالية السياسة والتكافؤ الريكاردي">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">حدود فعالية السياسات الاقتصادية</span>
+              <span class="slide-source">استناداً إلى ص 1–4</span>
+            </div>
+            <h2 class="slide-title">حياد النقود، فرضية عدم فعالية السياسة، والتكافؤ الريكاردي</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="step-item" data-step="1">
+              <div class="callout-box">
+                <div>
+                  <strong>النتيجة المركزية في السياسة النقدية:</strong>
+                  <p>ما هو متوقع لا يغير الناتج الحقيقي في نموذج التوقعات الرشيدة.</p>
+                </div>
+                <div class="eq-box" style="padding:9px 16px; font-size:1rem; flex-shrink:0;">
+                  Δm (متوقعة) ⟶ <span class="hl-orange">Δp</span> ، <span class="hl-teal">Δy = 0</span> &nbsp;|&nbsp; Y = Y<sub>n</sub>
+                </div>
+              </div>
+            </div>
+
+            <div class="card white step-item" data-step="2">
+              <h3>السياسة المالية والتكافؤ الريكاردي: ادخار اليوم تحسّباً لضرائب الغد</h3>
+              <p>إذا توقعت الأسر أن عجز اليوم سيعني ضرائب أعلى مستقبلاً، فإنها تدخر الزيادة الحالية في دخلها المتاح؛ فيبقى الاستهلاك ثابتاً وتضعف فعالية التوسع المالي.</p>
+              <div class="eq-box light" style="margin-top:10px; direction:rtl; font-family:var(--font-sans); font-size:0.95rem;">
+                عجز حالي &nbsp;←&nbsp; ضرائب مستقبلية متوقعة &nbsp;←&nbsp; ادخار الزيادة
+              </div>
+            </div>
+
+            <div class="grid-2 step-item" data-step="3">
+              <div class="card orange-tint">
+                <h3>متى تضعف الفعالية؟</h3>
+                <p>عندما تعوّض الأسر الزيادة في الدخل المتاح بادخار مماثل تحسباً للعبء الضريبي المستقبلي.</p>
+              </div>
+              <div class="card teal-tint">
+                <h3>متى تتحسن الفعالية؟</h3>
+                <p>إذا كانت الأسر مقيدة ائتمانياً أو ذات نظرة قصيرة الأجل، فأثر السياسة المالية يتوقف على كيفية تكوين الأسر لتوقعاتها بشأن الضرائب والدخل المستقبلي.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 13: المصداقية وعدم الاتساق الزمني ونقد لوكاس
+             ======================================================= -->
+        <section class="slide" data-slide="12" data-steps="3" data-transition="shape-continuity" aria-label="الشريحة 13: المصداقية وعدم الاتساق الزمني ونقد لوكاس">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">الإطار المؤسسي لقواعد السياسة الاقتصادية</span>
+              <span class="slide-source">استناداً إلى ص 1 و 3</span>
+            </div>
+            <h2 class="slide-title">المصداقية وعدم الاتساق الزمني ونقد لوكاس</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card white step-item" data-step="1">
+                <span class="card-num">1</span>
+                <h3>نقد لوكاس (1976)</h3>
+                <p>معاملات النماذج القياسية ليست ثابتة؛ تتغير عندما تتغير قواعد السياسة لأن التوقعات والسلوك يتغيران تبعاً لتغير النظام الاقتصادي والسياسات المعلنة.</p>
+              </div>
+
+              <div class="card orange-tint step-item" data-step="2">
+                <span class="card-num orange">2</span>
+                <h3>عدم الاتساق الزمني والمصداقية</h3>
+                <p>قد تغري السلطة سياسة توسعية مفاجئة بعد تشكل التوقعات؛ لكن توقع المتعاملين لهذا السلوك يرفع التضخم دون تحقيق مكسب إنتاجي حقيقي.</p>
+              </div>
+            </div>
+
+            <div class="card teal-tint step-item" data-step="3">
+              <h3>قواعد ومصداقية السياسة: أدوات بناء المصداقية</h3>
+              <p style="margin-bottom:10px;">قواعد السياسة ومصداقيتها تشكّل التوقعات وتؤثر مباشرة في نتائجها عبر:</p>
+              <div class="grid-4">
+                <div class="card white" style="padding:10px 12px;">
+                  <h3>القواعد الصارمة</h3>
+                  <p>الالتزام بالقواعد بدل السلطة التقديرية.</p>
+                </div>
+                <div class="card white" style="padding:10px 12px;">
+                  <h3>استقلالية البنك</h3>
+                  <p>استقلالية البنك المركزي عن الضغوط.</p>
+                </div>
+                <div class="card white" style="padding:10px 12px;">
+                  <h3>استهداف التضخم</h3>
+                  <p>إعلان هدف واضح ومُلزم للتضخم.</p>
+                </div>
+                <div class="card white" style="padding:10px 12px;">
+                  <h3>بناء السمعة</h3>
+                  <p>ترسيخ ثقة الأسواق في التزام صانع السياسة.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 14: الرؤية الكينزية الجديدة والسياسات الاقتصادية
+             ======================================================= -->
+        <section class="slide" data-slide="13" data-steps="3" data-transition="mask-reveal" aria-label="الشريحة 14: الرؤية الكينزية الجديدة والسياسات الاقتصادية">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">التعديلات الحديثة في اقتصاديات التوقعات</span>
+              <span class="slide-source">استناداً إلى ص 1 و 3</span>
+            </div>
+            <h2 class="slide-title">الرؤية الكينزية الجديدة والتوجيه المستقبلي والسياسات الاقتصادية</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card white step-item" data-step="1">
+                <span class="card-num teal">1</span>
+                <h3>رؤية الكينزيين الجدد</h3>
+                <p>يرى الكينزيون الجدد أن جمود الأجور والأسعار (العقود وتكاليف تغيير الأسعار) يمنح السياسة النقدية أثراً حقيقياً في الناتج قصير الأجل، حتى عندما تكون متوقعة.</p>
+              </div>
+
+              <div class="card navy-tint step-item" data-step="2">
+                <span class="card-num orange">2</span>
+                <h3>التوجيه المستقبلي (Forward Guidance)</h3>
+                <p>إعلان مسار أسعار الفائدة المستقبلية يؤثر في أسعار الفائدة طويلة الأجل وفي الطلب الكلي <span class="math-inline">AD</span>، حتى دون تغيير سعر الفائدة الحالي.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap step-item" data-step="3">
+              <table class="acad-table">
+                <thead>
+                  <tr>
+                    <th>الإطار النظري</th>
+                    <th>آلية تشكل التوقعات / الجمود</th>
+                    <th>أثر السياسة النقدية المتوقعة (الأجل القصير)</th>
+                    <th>النتيجة في الأجل الطويل</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>التوقعات التكيفية</td>
+                    <td>تحديث تدريجي بناءً على الأخطاء السابقة</td>
+                    <td>أثر مؤقت على الناتج (<span class="math-inline">Y &gt; Yₙ</span>)</td>
+                    <td>العودة إلى <span class="math-inline">Y = Yₙ</span></td>
+                  </tr>
+                  <tr>
+                    <td>التوقعات الرشيدة (الكلاسيكية الجديدة)</td>
+                    <td>استخدام كل المعلومات والسياسات المعلنة</td>
+                    <td>لا تغيّر الناتج الحقيقي (<span class="math-inline">Δy = 0</span>، <span class="math-inline">Δp</span> فقط)</td>
+                    <td>العودة إلى <span class="math-inline">Y = Yₙ</span></td>
+                  </tr>
+                  <tr>
+                    <td>الرؤية الكينزية الجديدة</td>
+                    <td>جمود الأجور والأسعار (العقود وتكاليف التغيير)</td>
+                    <td>أثر حقيقي مؤقت في الناتج حتى لو كانت متوقعة</td>
+                    <td>الاستقرار عند <span class="math-inline">Y = Yₙ</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =======================================================
+             الشريحة 15: الخلاصة وأسئلة المراجعة والمراجع
+             ======================================================= -->
+        <section class="slide" data-slide="14" data-steps="3" data-transition="fade-scale" aria-label="الشريحة 15: الخلاصة وأسئلة المراجعة والمراجع">
+          <div class="slide-header">
+            <div class="slide-kicker-row">
+              <span class="slide-kicker">خاتمة العرض الأكاديمي</span>
+              <span class="slide-source">استناداً إلى ص 1–3</span>
+            </div>
+            <h2 class="slide-title">الخلاصة، أسئلة المراجعة، والمراجع المقترحة</h2>
+            <div class="title-rule"></div>
+          </div>
+
+          <div class="slide-body">
+            <div class="grid-2" style="align-items:start;">
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div class="card teal-tint step-item" data-step="1">
+                  <h3>أهم النتائج المستخلصة</h3>
+                  <ul class="rtl-list" style="margin-top:6px;">
+                    <li><span class="idx">1</span><span>التوقعات تؤثر في قرارات الاستهلاك والاستثمار والأجور.</span></li>
+                    <li><span class="idx">2</span><span>مفاجأة السعر قد ترفع الناتج فوق مستواه الطبيعي مؤقتاً.</span></li>
+                    <li><span class="idx">3</span><span>ارتفاع التوقعات السعرية ينقل <span class="math-inline">SRAS</span> إلى أعلى واليسار.</span></li>
+                    <li><span class="idx">4</span><span>في الأجل الطويل يعود الناتج إلى <span class="math-inline">Yₙ</span>، ومنحنى فيليبس الطويل عمودي عند <span class="math-inline">uₙ</span>.</span></li>
+                  </ul>
+                </div>
+
+                <div class="card navy-tint step-item" data-step="3">
+                  <h3>المراجع المقترحة</h3>
+                  <ul class="rtl-list" style="margin-top:6px; direction:ltr; text-align:left; font-size:0.84rem;">
+                    <li><span>• Mankiw, N. G. — Macroeconomics.</span></li>
+                    <li><span>• Blanchard, O. — Macroeconomics.</span></li>
+                    <li><span>• Friedman, M. (1968) — The Role of Monetary Policy.</span></li>
+                    <li><span>• Lucas, R. (1972, 1976).</span></li>
+                    <li><span>• Sargent, T. &amp; Wallace, N. (1975).</span></li>
+                    <li><span>• Kydland, F. &amp; Prescott, E. (1977).</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="card white step-item" data-step="2">
+                <h3>أسئلة للمناقشة والمراجعة</h3>
+                <ul class="rtl-list" style="margin-top:8px;">
+                  <li><span class="idx">1</span><span>فرّق بين التوقعات التكيفية والعقلانية مع الصيغة الرياضية لكل منهما.</span></li>
+                  <li><span class="idx">2</span><span>ما أثر ارتفاع التضخم المتوقع على <span class="math-inline">AS</span> وعلى <span class="math-inline">AD</span>؟</span></li>
+                  <li><span class="idx">3</span><span>فسّر لماذا يكون منحنى فيليبس طويل الأجل عمودياً.</span></li>
+                  <li><span class="idx">4</span><span>ما المقصود بنقد لوكاس؟ وما دلالته على تقييم السياسات؟</span></li>
+                  <li><span class="idx">5</span><span>ناقش دور المصداقية في نجاح سياسة خفض التضخم.</span></li>
+                </ul>
+                <div class="callout-box" style="margin-top:14px; justify-content:center; text-align:center;">
+                  <strong>شكراً لحسن الاستماع — نهاية العرض الأكاديمي</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- شريط التحكم السفلي الثابت -->
+    <footer class="bottom-dock" aria-label="أدوات التحكم بالعرض">
+      <div class="dock-group">
+        <button type="button" class="ctrl-btn primary" id="btnNext" aria-label="التالي (Space أو السهم الأيمن)">
+          <span>التالي</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnPrev" aria-label="السابق (Backspace أو السهم الأيسر)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+          <span>السابق</span>
+        </button>
+      </div>
+
+      <div class="dock-status" id="dockStatus">
+        تحكم يدوي كامل • الخطوة 0 من 0
+      </div>
+
+      <div class="dock-group">
+        <button type="button" class="ctrl-btn" id="btnReplay" title="إعادة تشغيل حركات الشريحة الحالية (R)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          <span class="btn-label-hide-sm">إعادة</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnSkipSteps" title="إظهار جميع عناصر الشريحة الحالية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 15 12 5 20 5 4" />
+            <line x1="19" y1="5" x2="19" y2="19" />
+          </svg>
+          <span class="btn-label-hide-sm">تخطي الخطوات</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnHelp" title="اختصارات لوحة المفاتيح" aria-label="اختصارات لوحة المفاتيح">
+          <span>؟</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- قائمة التنقل بين الشرائح -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="slide-drawer" id="slideDrawer" aria-label="فهرس الشرائح" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>فهرس الشرائح (15 شريحة)</h2>
+      <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="إغلاق الفهرس">إغلاق</button>
+    </div>
+    <div class="drawer-list" id="drawerList"></div>
+  </aside>
+
+  <!-- نافذة مساعدة الاختصارات -->
+  <div class="help-modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="help-card">
+      <h3 id="helpTitle">نظام التحكم اليدوي بالعرض</h3>
+      <div class="shortcut-row"><span>الخطوة التالية / الشريحة التالية</span><div><kbd>Space</kbd> أو <kbd>→</kbd></div></div>
+      <div class="shortcut-row"><span>الخطوة السابقة / الشريحة السابقة</span><div><kbd>Backspace</kbd> أو <kbd>←</kbd></div></div>
+      <div class="shortcut-row"><span>العودة إلى الشريحة الأولى</span><kbd>Home</kbd></div>
+      <div class="shortcut-row"><span>الانتقال إلى الشريحة الأخيرة</span><kbd>End</kbd></div>
+      <div class="shortcut-row"><span>إعادة تشغيل حركات الشريحة الحالية</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>تفعيل أو إلغاء وضع ملء الشاشة</span><kbd>F</kbd></div>
+      <div style="margin-top:16px; text-align:left;">
+        <button type="button" class="ctrl-btn primary" id="btnCloseHelp">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. بيانات الشرائح وعناصر DOM
+         ========================================================= */
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+      var totalSlides = slides.length;
+
+      var slideTitles = [
+        'الغلاف: التوقعات والتوازن العام',
+        'المقدمة والإشكالية وأهمية الموضوع',
+        'أهداف الدرس والإطار العام',
+        'أساسيات نموذج الطلب الكلي (AD)',
+        'العرض الكلي في الأجل القصير والطويل (AS)',
+        'أنواع التوقعات الاقتصادية ومقارنتها',
+        'نموذج لوكاس ومنحنى فيليبس المعزز بالتوقعات',
+        'تأثير التوقعات على الطلب الكلي',
+        'التوازن العام في نموذج AD–AS',
+        'المثال العددي وتفسير نتائجه',
+        'أثر السياسة النقدية في ظل التوقعات',
+        'حياد النقود والتكافؤ الريكاردي',
+        'المصداقية وعدم الاتساق الزمني ونقد لوكاس',
+        'الرؤية الكينزية الجديدة والسياسات الاقتصادية',
+        'الخلاصة وأسئلة المراجعة والمراجع'
+      ];
+
+      var state = {
+        slideIndex: 0,
+        stepIndex: 0,
+        isSlideTransitioning: false,
+        isStepCooldown: false
+      };
+
+      var SLIDE_LOCK_MS = 580;
+      var STEP_COOLDOWN_MS = 130;
+
+      var elProgressBar = document.getElementById('progressBar');
+      var elProgressFill = document.getElementById('progressFill');
+      var elSlideCounter = document.getElementById('slideCounter');
+      var elStepIndicator = document.getElementById('stepIndicator');
+      var elDockStatus = document.getElementById('dockStatus');
+
+      var btnNext = document.getElementById('btnNext');
+      var btnPrev = document.getElementById('btnPrev');
+      var btnReplay = document.getElementById('btnReplay');
+      var btnSkipSteps = document.getElementById('btnSkipSteps');
+      var btnStartCover = document.getElementById('btnStartCover');
+      var btnFullscreen = document.getElementById('btnFullscreen');
+      var fsLabel = document.getElementById('fsLabel');
+
+      var btnToggleDrawer = document.getElementById('btnToggleDrawer');
+      var btnCloseDrawer = document.getElementById('btnCloseDrawer');
+      var drawerBackdrop = document.getElementById('drawerBackdrop');
+      var slideDrawer = document.getElementById('slideDrawer');
+      var drawerList = document.getElementById('drawerList');
+
+      var btnHelp = document.getElementById('btnHelp');
+      var btnCloseHelp = document.getElementById('btnCloseHelp');
+      var helpModal = document.getElementById('helpModal');
+
+      /* =========================================================
+         2. بناء فهرس الشرائح الجانبي
+         ========================================================= */
+      function buildDrawer() {
+        drawerList.innerHTML = '';
+        slideTitles.forEach(function (title, idx) {
+          var item = document.createElement('button');
+          item.type = 'button';
+          item.className = 'drawer-item';
+          item.setAttribute('data-target-slide', String(idx));
+
+          var num = document.createElement('span');
+          num.className = 'drawer-num';
+          num.textContent = (idx + 1) < 10 ? '0' + (idx + 1) : String(idx + 1);
+
+          var label = document.createElement('span');
+          label.textContent = title;
+
+          item.appendChild(num);
+          item.appendChild(label);
+          item.addEventListener('click', function () {
+            closeDrawer();
+            goToSlide(idx, 0);
+          });
+          drawerList.appendChild(item);
+        });
+      }
+
+      function openDrawer() {
+        slideDrawer.classList.add('is-open');
+        drawerBackdrop.classList.add('is-open');
+        slideDrawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        slideDrawer.classList.remove('is-open');
+        drawerBackdrop.classList.remove('is-open');
+        slideDrawer.setAttribute('aria-hidden', 'true');
+      }
+
+      /* =========================================================
+         3. تطبيق حالة الخطوات على الشريحة الحالية
+         ========================================================= */
+      function getMaxSteps(slideEl) {
+        return parseInt(slideEl.getAttribute('data-steps') || '0', 10);
+      }
+
+      function applySteps(slideEl, stepIndex) {
+        var stepNodes = slideEl.querySelectorAll('.step-item');
+        for (var i = 0; i < stepNodes.length; i++) {
+          var node = stepNodes[i];
+          var stepNum = parseInt(node.getAttribute('data-step') || '1', 10);
+          if (stepNum <= stepIndex) {
+            node.classList.add('is-visible');
+          } else {
+            node.classList.remove('is-visible');
+          }
+        }
+      }
+
+      function updateHUD() {
+        var currentSlide = slides[state.slideIndex];
+        var maxSteps = getMaxSteps(currentSlide);
+        var humanNum = state.slideIndex + 1;
+        var numStr = humanNum < 10 ? '0' + humanNum : String(humanNum);
+
+        elSlideCounter.innerHTML = numStr + ' <span class="muted">/ ' + totalSlides + '</span>';
+
+        var pct = (humanNum / totalSlides) * 100;
+        elProgressFill.style.width = pct.toFixed(2) + '%';
+        elProgressBar.setAttribute('aria-valuenow', String(humanNum));
+
+        /* مؤشر خطوات الشريحة */
+        elStepIndicator.innerHTML = '';
+        for (var s = 1; s <= maxSteps; s++) {
+          var dot = document.createElement('span');
+          dot.className = 'step-dot';
+          if (s < state.stepIndex) {
+            dot.classList.add('is-done');
+          } else if (s === state.stepIndex) {
+            dot.classList.add('is-current');
+          }
+          elStepIndicator.appendChild(dot);
+        }
+
+        elDockStatus.textContent = maxSteps === 0
+          ? 'الغلاف الافتتاحي • اضغط التالي للبدء'
+          : 'الخطوة ' + state.stepIndex + ' من ' + maxSteps;
+
+        /* تحديث أزرار التنقل */
+        btnPrev.disabled = (state.slideIndex === 0 && state.stepIndex === 0);
+        btnNext.disabled = (state.slideIndex === totalSlides - 1 && state.stepIndex === maxSteps);
+        btnSkipSteps.disabled = (maxSteps === 0 || state.stepIndex === maxSteps);
+        btnReplay.disabled = (maxSteps === 0);
+
+        /* تحديث التمييز في الفهرس الجانبي */
+        var drawerButtons = drawerList.querySelectorAll('.drawer-item');
+        for (var d = 0; d < drawerButtons.length; d++) {
+          if (d === state.slideIndex) {
+            drawerButtons[d].classList.add('is-current');
+          } else {
+            drawerButtons[d].classList.remove('is-current');
+          }
+        }
+      }
+
+      /* =========================================================
+         4. الانتقال اليدوي المحمي بين الشرائح والخطوات
+         ========================================================= */
+      function clearTransitionClasses(el) {
+        el.classList.remove(
+          'enter-from-next',
+          'enter-from-prev',
+          'exit-to-prev',
+          'exit-to-next',
+          'is-exiting'
+        );
+      }
+
+      function goToSlide(targetIdx, initialStep) {
+        if (targetIdx < 0 || targetIdx >= totalSlides) return;
+        if (targetIdx === state.slideIndex || state.isSlideTransitioning) return;
+
+        state.isSlideTransitioning = true;
+
+        var oldSlide = slides[state.slideIndex];
+        var newSlide = slides[targetIdx];
+        var goingForward = targetIdx > state.slideIndex;
+        var maxStepsNew = getMaxSteps(newSlide);
+        var resolvedStep = typeof initialStep === 'number'
+          ? Math.max(0, Math.min(initialStep, maxStepsNew))
+          : 0;
+
+        /* إعداد الشريحة الجديدة قبل إظهارها */
+        clearTransitionClasses(newSlide);
+        applySteps(newSlide, resolvedStep);
+        newSlide.scrollTop = 0;
+        newSlide.classList.add(goingForward ? 'enter-from-next' : 'enter-from-prev');
+        newSlide.style.visibility = 'visible';
+
+        /* إجبار المتصفح على قراءة الإطار الأول للحركة */
+        void newSlide.offsetWidth;
+
+        /* بدء الانتقال المتزامن */
+        oldSlide.classList.remove('is-active');
+        oldSlide.classList.add('is-exiting', goingForward ? 'exit-to-prev' : 'exit-to-next');
+
+        newSlide.classList.remove('enter-from-next', 'enter-from-prev');
+        newSlide.classList.add('is-active');
+
+        state.slideIndex = targetIdx;
+        state.stepIndex = resolvedStep;
+        updateHUD();
+
+        window.setTimeout(function () {
+          clearTransitionClasses(oldSlide);
+          oldSlide.style.visibility = '';
+          newSlide.style.visibility = '';
+          state.isSlideTransitioning = false;
+        }, SLIDE_LOCK_MS);
+      }
+
+      function triggerStepCooldown() {
+        state.isStepCooldown = true;
+        window.setTimeout(function () {
+          state.isStepCooldown = false;
+        }, STEP_COOLDOWN_MS);
+      }
+
+      function nextAction() {
+        if (state.isSlideTransitioning || state.isStepCooldown) return;
+
+        var currentSlide = slides[state.slideIndex];
+        var maxSteps = getMaxSteps(currentSlide);
+
+        if (state.stepIndex < maxSteps) {
+          state.stepIndex += 1;
+          applySteps(currentSlide, state.stepIndex);
+          updateHUD();
+          triggerStepCooldown();
+        } else if (state.slideIndex < totalSlides - 1) {
+          goToSlide(state.slideIndex + 1, 0);
+        }
+      }
+
+      function prevAction() {
+        if (state.isSlideTransitioning || state.isStepCooldown) return;
+
+        var currentSlide = slides[state.slideIndex];
+
+        if (state.stepIndex > 0) {
+          state.stepIndex -= 1;
+          applySteps(currentSlide, state.stepIndex);
+          updateHUD();
+          triggerStepCooldown();
+        } else if (state.slideIndex > 0) {
+          var prevSlide = slides[state.slideIndex - 1];
+          var prevMaxSteps = getMaxSteps(prevSlide);
+          goToSlide(state.slideIndex - 1, prevMaxSteps);
+        }
+      }
+
+      function replayCurrentSlide() {
+        if (state.isSlideTransitioning) return;
+        var currentSlide = slides[state.slideIndex];
+        var maxSteps = getMaxSteps(currentSlide);
+        if (maxSteps === 0) return;
+
+        state.stepIndex = 0;
+        applySteps(currentSlide, 0);
+        updateHUD();
+      }
+
+      function skipCurrentSlideSteps() {
+        if (state.isSlideTransitioning) return;
+        var currentSlide = slides[state.slideIndex];
+        var maxSteps = getMaxSteps(currentSlide);
+        if (state.stepIndex < maxSteps) {
+          state.stepIndex = maxSteps;
+          applySteps(currentSlide, maxSteps);
+          updateHUD();
+        }
+      }
+
+      /* =========================================================
+         5. وضع ملء الشاشة (Fullscreen)
+         ========================================================= */
+      function toggleFullscreen() {
+        var docEl = document.documentElement;
+        if (!document.fullscreenElement) {
+          if (docEl.requestFullscreen) {
+            docEl.requestFullscreen().catch(function () {});
+          }
+        } else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen().catch(function () {});
+          }
+        }
+      }
+
+      document.addEventListener('fullscreenchange', function () {
+        if (document.fullscreenElement) {
+          fsLabel.textContent = 'إنهاء الملء';
+        } else {
+          fsLabel.textContent = 'ملء الشاشة';
+        }
+      });
+
+      /* =========================================================
+         6. ربط الأزرار ولوحة المفاتيح واللمس
+         ========================================================= */
+      btnNext.addEventListener('click', nextAction);
+      btnPrev.addEventListener('click', prevAction);
+      btnReplay.addEventListener('click', replayCurrentSlide);
+      btnSkipSteps.addEventListener('click', skipCurrentSlideSteps);
+      btnStartCover.addEventListener('click', nextAction);
+      btnFullscreen.addEventListener('click', toggleFullscreen);
+
+      btnToggleDrawer.addEventListener('click', openDrawer);
+      btnCloseDrawer.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+
+      btnHelp.addEventListener('click', function () {
+        helpModal.classList.add('is-open');
+      });
+      btnCloseHelp.addEventListener('click', function () {
+        helpModal.classList.remove('is-open');
+      });
+      helpModal.addEventListener('click', function (e) {
+        if (e.target === helpModal) {
+          helpModal.classList.remove('is-open');
+        }
+      });
+
+      /* التحكم بواسطة لوحة المفاتيح مع منع التكرار عند الضغط المطول */
+      document.addEventListener('keydown', function (e) {
+        if (e.repeat) {
+          if (e.code === 'Space' || e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Backspace') {
+            e.preventDefault();
+          }
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          closeDrawer();
+          helpModal.classList.remove('is-open');
+          return;
+        }
+
+        if (helpModal.classList.contains('is-open') || slideDrawer.classList.contains('is-open')) {
+          return;
+        }
+
+        if (e.key === 'ArrowRight' || e.code === 'Space' || e.key === ' ') {
+          e.preventDefault();
+          nextAction();
+        } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+          e.preventDefault();
+          prevAction();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          goToSlide(0, 0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          goToSlide(totalSlides - 1, 0);
+        } else if (e.code === 'KeyF' || e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          toggleFullscreen();
+        } else if (e.code === 'KeyR' || e.key.toLowerCase() === 'r') {
+          e.preventDefault();
+          replayCurrentSlide();
+        }
+      });
+
+      /* دعم السحب باللمس على الهواتف والأجهزة اللوحية */
+      var touchStartX = 0;
+      var touchStartY = 0;
+      var stageFrame = document.getElementById('stageFrame');
+
+      stageFrame.addEventListener('touchstart', function (e) {
+        if (e.changedTouches && e.changedTouches.length > 0) {
+          touchStartX = e.changedTouches[0].clientX;
+          touchStartY = e.changedTouches[0].clientY;
+        }
+      }, { passive: true });
+
+      stageFrame.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || e.changedTouches.length === 0) return;
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        var dy = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx > 0) {
+            nextAction();
+          } else {
+            prevAction();
+          }
+        }
+      }, { passive: true });
+
+      /* تهيئة العرض عند الفتح */
+      buildDrawer();
+      applySteps(slides[0], 0);
+      updateHUD();
+    })();
+  </script>
+</body>
+</html>
